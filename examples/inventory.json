@@ -1,0 +1,22 @@
+{
+  "clients": [
+    {
+      "http": "10.0.0.21:8500",
+      "dns":  "10.0.0.21:8600",
+      "probe": {
+        "kv":       ["app/config", "db/primary/dsn"],
+        "services": ["web", "api"],
+        "dns":      ["web.service.consul", "api.service.consul"]
+      }
+    },
+    {
+      "http": "10.0.0.22:8500",
+      "dns":  "10.0.0.22:8600",
+      "probe": {
+        "kv":       ["nginx/site"],
+        "services": ["web"],
+        "dns":      ["web.service.consul"]
+      }
+    }
+  ]
+}
